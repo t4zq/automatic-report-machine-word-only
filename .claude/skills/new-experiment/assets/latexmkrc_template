@@ -1,3 +1,0 @@
-$ENV{'TEXINPUTS'} = '.;../tex-common;' . ($ENV{'TEXINPUTS'} // '');
-$lualatex = 'lualatex -interaction=nonstopmode -halt-on-error %O %S';
-$pdf_mode = 4;

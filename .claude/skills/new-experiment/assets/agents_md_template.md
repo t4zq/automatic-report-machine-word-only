@@ -28,9 +28,5 @@
 
 # 蓄積済み情報
 
-## ビルド環境
-- スタイルファイル（`myreport.cls` / `myreport.sty` / `cover.tex`）は `../tex-common/` が正本
-- `.latexmkrc` で `TEXINPUTS=.;../tex-common;` を設定済み（`latexmk` でビルドすれば自動参照）
-
 ## 参照済みファイル
 <!-- PDF を読んだら記入 -->

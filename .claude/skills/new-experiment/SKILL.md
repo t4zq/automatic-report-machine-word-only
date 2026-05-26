@@ -11,17 +11,10 @@ description: >
 
 ## 禁止事項
 
-- スタイルファイル（`myreport.cls` / `myreport.sty` / `cover.tex`）を実験フォルダへコピーしない
+- LaTeX ファイル（`.tex`、`.latexmkrc`）を作成しない
 - `.claude/settings.json` を実験フォルダへ作らない
 - `**/.claude/settings.local.json` を作成・コミットしない
 - ユーザーが明示しない限り git 操作しない
-
-## パス規則
-
-| 場所 | TEXINPUTS |
-|------|-----------|
-| 実験フォルダ直下 | `.;../tex-common;` |
-| `preparation/` など 1 階層深い場所 | `.;../../tex-common;` |
 
 ## フォルダ作成
 
@@ -31,10 +24,9 @@ description: >
 
 ```text
 XX.experiment_name/
-├── .latexmkrc
 ├── AGENTS.md
-├── main.tex
 ├── data/.gitkeep
+├── figures/.gitkeep
 └── materials/.gitkeep
 ```
 
@@ -61,7 +53,7 @@ XX.experiment_name/
 1. ルート `AGENTS.md`（共通ルール・あれば）
 2. 実験フォルダの `AGENTS.md`
 3. `materials/` 内 PDF — なければユーザーに追加を依頼して停止
-4. 既存の `main.tex` / `data/`（あれば列構成の整合確認）
+4. 既存の `data/`（あれば列構成の整合確認）
 
 必須セクション：
 
@@ -70,10 +62,10 @@ XX.experiment_name/
 3. 計算式一覧（実際の Excel 数式）
 4. LINEST による最小二乗回帰（係数の受け渡し方法）
 5. 入力規則・バリデーション（機器定格から導ける上下限）
-6. CSV エクスポート想定（pgfplots が読む列名と順序）
+6. CSV エクスポート想定（グラフ用の列名と順序）
 7. Claude in Excel への補足指示
 
-> **重要** Claude は測定データから近似係数を推測しない。係数は Excel の LINEST で算出し LaTeX/pgfplots へ渡す。
+> **重要** Claude は測定データから近似係数を推測しない。係数は Excel の LINEST で算出しユーザーから受け取る。
 
 ## 連続実行（「実験の準備をして」など）
 
