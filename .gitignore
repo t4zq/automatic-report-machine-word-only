@@ -1,0 +1,22 @@
+# LaTeX 中間ファイル
+*.aux
+*.log
+*.synctex.gz
+*.toc
+*.out
+*.fls
+*.fdb_latexmk
+out/
+
+# エージェントのローカル設定（マシン固有）
+**/.claude/settings.local.json
+**/.codex/config.local.toml
+
+# Word 成果物
+word_draft.md
+*.docx
+!tex-common/template.docx
+
+# Python
+__pycache__/
+*.pyc

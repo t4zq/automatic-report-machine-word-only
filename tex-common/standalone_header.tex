@@ -1,0 +1,55 @@
+% standalone figures / equations 共通ヘッダー
+% 使い方: \documentclass[border=4pt]{standalone} の直後に \input{../../tex-common/standalone_header.tex}
+%
+% ディレクトリ深さの目安:
+%   XX.experiment_name/figures/*.tex → ../../tex-common/standalone_header.tex
+%   XX.experiment_name/figures/sub/*.tex → ../../../tex-common/standalone_header.tex
+
+\usepackage{amsmath, amssymb, mathtools}
+\usepackage{pgfplots}
+\usepackage{pgfplotstable}
+\pgfplotsset{compat=1.18}
+\usepgfplotslibrary{statistics}
+\usepackage{siunitx}
+\sisetup{detect-all, output-decimal-marker={.}}
+
+%-- マーカースタイル（myreport.sty と同一定義）--%
+\pgfplotscreateplotcyclelist{myplotstyles}{
+  {only marks, color=black, mark=*,         mark size=2pt},
+  {only marks, color=black, mark=square*,   mark size=2pt},
+  {only marks, color=black, mark=triangle*, mark size=3pt},
+  {only marks, color=black, mark=diamond*,  mark size=3pt},
+  {only marks, color=black, mark=o,         mark size=2pt},
+  {only marks, color=black, mark=square,    mark size=2pt},
+  {only marks, color=black, mark=triangle,  mark size=3pt},
+  {only marks, color=black, mark=diamond,   mark size=3pt}
+}
+
+%-- myreportstyle（standalone 用: 固定幅 10cm × 7.5cm）--%
+%   ※ myreport.cls 本体では \textwidth / \columnwidth を使うが
+%     standalone では定義されないため固定値に変更。
+\pgfplotsset{
+  myreportstyle/.style={
+    width=10cm, height=7.5cm,
+    minor tick num=1,
+    tick style={
+      major tick length=5pt, minor tick length=3pt,
+      tick pos=both, color=black, line width=0.5pt
+    },
+    tick align=inside,
+    xmajorgrids=false, ymajorgrids=false,
+    xminorgrids=false, yminorgrids=false,
+    axis line style={-},
+    scaled ticks=false,
+    xticklabel style={/pgf/number format/fixed, /pgf/number format/precision=3},
+    yticklabel style={/pgf/number format/fixed, /pgf/number format/precision=2},
+    legend cell align={left},
+    legend pos=north east,
+    cycle list name=myplotstyles
+  },
+  %-- 2カラム幅グラフ用（Word 挿入時は上と同じ固定幅で OK）
+  myreportstyle2col/.style={
+    myreportstyle,
+    width=8cm, height=6cm,
+  }
+}

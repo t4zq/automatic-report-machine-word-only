@@ -1,0 +1,138 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{myreport}[2025/05/13 Feature package for custom report class]
+
+%======================================================================%
+% 1. 基本パッケージ
+%======================================================================%
+\RequirePackage{graphicx}
+\RequirePackage{xcolor}
+
+%======================================================================%
+% 2. 数式パッケージ
+%======================================================================%
+\RequirePackage{amsmath}
+\RequirePackage{mathtools}
+\RequirePackage{amssymb}
+\RequirePackage{amsfonts}
+\RequirePackage{siunitx}
+
+%======================================================================%
+% 3. 図表・フロートパッケージ
+%======================================================================%
+\RequirePackage{float}
+\RequirePackage{subcaption}
+\captionsetup{compatibility=false}
+\RequirePackage{circuitikz}
+
+%======================================================================%
+% 4. グラフ描画パッケージ
+%======================================================================%
+\RequirePackage{pgfplots}
+\RequirePackage{pgfplotstable}
+\pgfplotsset{compat=1.18}
+
+\pgfplotscreateplotcyclelist{myplotstyles}{
+  {only marks, color=black, mark=*,         mark size=2pt},
+  {only marks, color=black, mark=square*,   mark size=2pt},
+  {only marks, color=black, mark=triangle*, mark size=3pt},
+  {only marks, color=black, mark=diamond*,  mark size=3pt},
+  {only marks, color=black, mark=o,         mark size=2pt},
+  {only marks, color=black, mark=square,    mark size=2pt},
+  {only marks, color=black, mark=triangle,  mark size=3pt},
+  {only marks, color=black, mark=diamond,   mark size=3pt}
+}
+
+\pgfplotsset{
+  myreportstyle/.style={
+    width=\columnwidth,
+    height=0.75\columnwidth,
+    minor tick num=1,
+    tick style={
+      major tick length=5pt, minor tick length=3pt,
+      tick pos=both, color=black, line width=0.5pt
+    },
+    tick align=inside,
+    xmajorgrids=false, ymajorgrids=false,
+    xminorgrids=false, yminorgrids=false,
+    axis line style={-},
+    scaled ticks=false,
+    xticklabel style={/pgf/number format/fixed, /pgf/number format/precision=3},
+    yticklabel style={/pgf/number format/fixed, /pgf/number format/precision=2},
+    legend cell align={left},
+    legend pos=north east,
+    cycle list name=myplotstyles
+  }
+}
+
+%======================================================================%
+% 5. ソースコード表示
+%======================================================================%
+\RequirePackage{listings}
+\lstset{
+  basicstyle       = {\ttfamily},
+  frame            = {l},
+  breaklines       = true,
+  numbers          = left,
+  showspaces       = false,
+  showstringspaces = false,
+  showtabs         = false,
+  keywordstyle     = {\color{blue}},
+  commentstyle     = {\color[HTML]{1AB91A}},
+  identifierstyle  = {\color{black}},
+  stringstyle      = {\color{brown}},
+  captionpos       = {t}
+}
+
+%======================================================================%
+% 6. 多段組
+%======================================================================%
+\RequirePackage{multicol}
+
+%======================================================================%
+% 7. ハイパーリンク（最後にロード）
+%======================================================================%
+\definecolor{myWebLinkBlue}{HTML}{0000EE}
+
+\RequirePackage[
+  setpagesize=false,
+  bookmarks=true,
+  bookmarksdepth=3,
+  bookmarksnumbered=true,
+  colorlinks=true,
+  allcolors=myWebLinkBlue,
+  pdfsubject={\reportTitle}
+]{hyperref}
+
+% \reportTitle, \studentName はmain.texで定義されるため
+% \begin{document}時点で展開する
+\AtBeginDocument{%
+  \hypersetup{%
+    pdftitle={\reportTitle},
+    pdfauthor={\studentName}%
+  }%
+}
+
+% \href に下線を付ける再定義
+\RequirePackage{letltxmacro}
+\LetLtxMacro{\myoriginalhref}{\href}
+\renewcommand{\href}[2]{\myoriginalhref{#1}{\underline{#2}}}
+
+%======================================================================%
+% 8. 図表参照コマンド
+%======================================================================%
+\newcommand{\hfigref}[1]{\textcolor{blue}{\underline{\hyperref[#1]{図\ref{#1}}}}}
+\newcommand{\htabref}[1]{\textcolor{blue}{\underline{\hyperref[#1]{表\ref{#1}}}}}
+\newcommand{\heqref}[1]{\textcolor{blue}{\underline{\hyperref[#1]{式(\ref{#1})}}}}
+\newcommand{\subscript}[2]{{{#1}_{\mathrm{#2}}}}
+
+%======================================================================%
+% 9. 数式記法ユーティリティ
+%======================================================================%
+% align/gather 等で数式と式番号の間にドット列を挿入する
+% 用法: ... \amsdots{50mm} \label{eq:foo}
+\newcommand{\amsdots}[1]{\hfill\makebox[#1]{\dotfill}}
+
+% 和文に囲まれた英数字前後の四分アキを 0.1\zw に縮小する
+% 用法: \nxskip{図1}、\nxskip{式(2)}
+\newcommand{\narrowxkanjiskip}[1]{{\ltjsetparameter{xkanjiskip=0.1\zw}#1}}
+\let\nxskip\narrowxkanjiskip
